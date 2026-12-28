@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="de">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Polizei: Ausrüstung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { 
+      --blue: #113366; 
+      --blue-dark: #0a1f3d;
+      --ink: #0f172a; 
+      --cream: #eef4fc; 
+    }
+    
+    * { 
+      box-sizing: border-box; 
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    body { 
+      margin: 0; 
+      padding: 0;
+      width: 100%; 
+      min-height: 100vh;
+      font-family: 'Andika', sans-serif; 
+      color: var(--ink); 
+      background-color: var(--cream);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    
+    .page-shell { 
+      width: 100%; 
+      min-height: 100vh; 
+      background: radial-gradient(circle at 90% 10%, #d4e7fc, transparent 40%), var(--cream); 
+    }
+    
+    .hero { 
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); 
+      color: #fff; 
+    }
+
+    .picture-card { 
+      box-shadow: 0 6px 0 #8ab3e0; 
+      transition: transform 0.15s ease, box-shadow 0.15s ease; 
+      cursor: pointer;
+      border: 6px solid #113366;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-radius: 1.5rem;
+      width: 100%;
+      min-height: 220px;
+    }
+    
+    .picture-card:active { 
+      transform: translateY(4px); 
+      box-shadow: 0 2px 0 #8ab3e0; 
+    }
+
+    .answer-card { 
+      box-shadow: 0 6px 0 #8ab3e0; 
+      transition: transform 0.15s ease, box-shadow 0.15s ease; 
+      cursor: pointer;
+      border: 5px solid #113366;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    
+    .answer-card:active { 
+      transform: translateY(4px); 
+      box-shadow: 0 2px 0 #8ab3e0; 
+    }
+
+    .answer-card.correct { 
+      border-color: #1b5e20 !important; 
+      background-color: #e8f5e9 !important;
+      color: #1b5e20;
+    }
+    
+    .answer-card.wrong { 
+      border-color: #b71c1c !important; 
+      background-color: #ffebee !important;
+      color: #b71c1c;
+    }
+
+    .action-btn {
+      cursor: pointer;
+      border: 4px solid #113366;
+      box-shadow: 0 4px 0 #8ab3e0;
+      transition: transform 0.15s ease;
+    }
+    
+    .action-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #8ab3e0;
+    }
+
+    .symbol-box {
+      background: #e4f0fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 1rem;
+      margin-bottom: 12px;
+      padding: 12px;
+    }
+
+    .speaking {
+      animation: pulse-ring 1.2s infinite alternate;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0px rgba(17, 51, 102, 0.5); }
+      100% { box-shadow: 0 0 0 12px rgba(17, 51, 102, 0); }
+    }
+  </style>
+ </head>
+ <body>
+  <div class="page-shell pb-16">
+   
+   <header class="hero shadow-md">
+    <div class="max-w-6xl mx-auto px-6 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+     <div class="text-center md:text-left">
+      <span class="text-yellow-300 font-bold tracking-widest text-xs sm:text-sm uppercase mb-2 block">ENTDECKEN · ANHÖREN · SPIELEN</span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-2">Ausrüstung der Polizei</h1>
+      <p class="text-lg opacity-95 max-w-md mx-auto md:mx-0 font-medium">Tippe auf die Ausrüstung, um sie anzuhören, und spiele das Quiz!</p>
+     </div>
+     
+     <div class="flex-shrink-0">
+      <svg class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow" viewBox="0 0 200 200" fill="none">
+        <rect width="200" height="200" rx="35" fill="#ffffff" fill-opacity="0.15"/>
+        <path d="M50 85 Q100 65 150 85 L140 110 Q100 120 60 110 Z" fill="#113366"/>
+        <ellipse cx="100" cy="85" rx="42" ry="18" fill="#ffffff"/>
+        <path d="M65 95 Q100 115 135 95 L145 125 Q100 140 55 125 Z" fill="#113366"/>
+        <rect x="75" y="112" width="50" height="8" rx="2" fill="#ffd54f"/>
+      </svg>
+     </div>
+    </div>
+   </header>
+
+   <main class="w-full max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
+    <section>
+     <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-[#0f172a]">Wichtige Ausrüstung</h2>
+     <p class="text-gray-800 mb-8 text-lg font-medium">Tippe auf eine Karte, um zu hören, wofür sie gebraucht wird! 🔊</p>
+
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <button type="button" class="picture-card" onclick="playAudio('kelle', this)">
+        <div class="symbol-box"><span class="text-5xl">🛑</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Polizeikelle</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('muetze', this)">
+        <div class="symbol-box"><span class="text-5xl">🧢</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Polizeimütze</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('uniform', this)">
+        <div class="symbol-box"><span class="text-5xl">👔</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Uniform</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('handschellen', this)">
+        <div class="symbol-box"><span class="text-5xl">🔗</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Handschellen</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('funkgeraet', this)">
+        <div class="symbol-box"><span class="text-5xl">📻</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Funkgerät</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('taschenlampe', this)">
+        <div class="symbol-box"><span class="text-5xl">🔦</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Taschenlampe</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('pistole', this)">
+        <div class="symbol-box"><span class="text-5xl">🔫</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Dienstwaffe</span>
+      </button>
+
+      <button type="button" class="picture-card" onclick="playAudio('pfeife', this)">
+        <div class="symbol-box"><span class="text-5xl">📢</span></div>
+        <span class="font-bold text-2xl text-[#113366]">Trillerpfeife</span>
+      </button>
+
+     </div>
+
+     <!-- GAME PANEL -->
+     <div class="mt-12 bg-white rounded-3xl p-6 sm:p-8 border-4 border-[#113366] shadow-sm">
+      <h3 class="text-2xl font-bold mb-2 text-[#0f172a] flex items-center gap-2">Hör genau hin! 👂</h3>
+      <p class="text-gray-800 mb-6 text-lg font-medium">Gehört das zur Ausrüstung der Polizei?</p>
+      
+      <button type="button" id="start-game-btn" class="action-btn bg-[#113366] text-white font-bold rounded-2xl px-8 py-4 text-xl shadow-md" onclick="startGame()">
+        ▶ Spiel starten
+      </button>
+
+      <div id="game-active-box" style="display:none;" class="mt-4">
+       <p id="game-progress" class="font-bold text-gray-700 mb-3 text-lg"></p>
+
+       <div class="w-full max-w-sm mx-auto h-44 bg-[#eef4fc] border-2 border-dashed border-[#9bb8de] rounded-2xl flex items-center justify-center my-4 p-4">
+          <div id="game-icon" class="text-7xl">❓</div>
+       </div>
+
+       <p id="game-question" class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 text-xl font-bold text-center text-gray-900 my-4 shadow-sm"></p>
+
+       <div class="flex justify-center mb-6">
+        <button type="button" class="action-btn rounded-xl bg-gray-200 text-gray-900 px-5 py-3 font-bold shadow-sm" onclick="repeatCurrentQuestion()">
+          🔊 Noch einmal hören
+        </button>
+       </div>
+
+       <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+        <button type="button" id="ans-yes-btn" class="answer-card bg-[#e8f6ec] text-green-950" onclick="handleAnswer('yes')">
+          <span>✅ Ja</span>
+        </button>
+        <button type="button" id="ans-no-btn" class="answer-card bg-[#ffebee] text-red-950" onclick="handleAnswer('no')">
+          <span>❌ Nein</span>
+        </button>
+       </div>
+
+       <p id="game-feedback" class="font-bold text-center text-xl mt-6 min-h-[2.5rem]"></p>
+      </div>
+
+      <p id="game-complete-msg" style="display:none;" class="text-2xl font-bold text-green-800 text-center mt-6 p-4 bg-green-50 rounded-2xl border-2 border-green-300">
+        🎉 Toll gemacht! Du kennst die Ausrüstung der Polizei perfekt!
+      </p>
+     </div>
+    </section>
+   </main>
+  </div>
+
+  <script>
+    const gearDescriptions = {
+      kelle: "Die Polizeikelle! Damit stoppt die Polizei Autos und LKWs auf der Straße, damit alle sicher vorbeikommen.",
+      muetze: "Die Polizeimütze! Sie gehört zur Kleidung der Polizisten, damit man sie sofort gut erkennen kann.",
+      uniform: "Die Polizei-Uniform! Die blauen Hemden und Hosen zeigen allen Menschen, dass hier ein Polizist im Dienst ist.",
+      handschellen: "Die Handschellen! Sie werden im Notfall benutzt, damit Verbrecher festgehalten werden können, bis die Polizisten auf der Wache sind.",
+      funkgeraet: "Das Funkgerät! Damit können die Polizisten miteinander sprechen und sich Hilfe rufen, wenn etwas Wichtiges passiert.",
+      taschenlampe: "Die Taschenlampe! Sie hilft den Polizisten, im Dunkeln oder in dunklen Ecken alles genau zu sehen.",
+      pistole: "Die Dienstwaffe! Sie ist für ganz gefährliche Notfälle da und wird von Polizistinnen und Polizisten nur im äußersten Notfall zum Schutz benutzt.",
+      pfeife: "Die Trillerpfeife! Mit dem lauten Ton kann die Polizei schnell auf sich aufmerksam machen oder Signale geben."
+    };
+
+    const questionPools = {
+      kelle: [
+        { icon: "🛑", text: "Eine rote und weiße Kelle, um Fahrzeuge auf der Straße anzuhalten." }
+      ],
+      muetze: [
+        { icon: "🧢", text: "Eine blaue Polizeimütze für den Kopf." }
+      ],
+      uniform: [
+        { icon: "👔", text: "Eine blaue Polizei-Uniform, damit man Polizisten sofort erkennt." }
+      ],
+      handschellen: [
+        { icon: "🔗", text: "Starke Handschellen aus Metall, um Täter festzuhalten." }
+      ],
+      funkgeraet: [
+        { icon: "📻", text: "Ein wichtiges Funkgerät, um mit anderen Polizisten zu sprechen." }
+      ],
+      taschenlampe: [
+        { icon: "🔦", text: "Eine helle Taschenlampe für dunkle Ecken und die Nacht." }
+      ],
+      pistole: [
+        { icon: "🔫", text: "Eine Dienstwaffe für ganz gefährliche Notfälle zum eigenen Schutz." }
+      ],
+      pfeife: [
+        { icon: "📢", text: "Eine laute Trillerpfeife, um schnell Signale zu geben." }
+      ]
+    };
+
+    const falseQuestionPools = [
+      { icon: "🎾", text: "Ein bunter Tennisball zum Spielen auf dem Sportplatz." },
+      { icon: "🍫", text: "Eine süße Schokolade zum Naschen am Nachmittag." },
+      { icon: "🧸", text: "Ein kuscheliger Teddybär zum Einschlafen im Bett." },
+      { icon: "🎨", text: "Ein Malkasten mit vielen bunten Wasserfarben." }
+    ];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+
+    function speakText(text, callback) {
+      if (!('speechSynthesis' in window)) {
+        if (callback) callback();
+        return;
+      }
+      
+      window.speechSynthesis.cancel();
+
+      setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'de-DE';
+        utterance.rate = 0.85;
+
+        let finished = false;
+        const done = () => {
+          if (!finished) {
+            finished = true;
+            if (callback) callback();
+          }
+        };
+
+        utterance.onend = done;
+        utterance.onerror = done;
+
+        window.speechSynthesis.speak(utterance);
+      }, 50);
+    }
+
+    function playAudio(key, element) {
+      element.classList.add('speaking');
+      speakText(gearDescriptions[key], () => {
+        element.classList.remove('speaking');
+      });
+    }
+
+    function getRandomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function resetAnswerButtons() {
+      const yesBtn = document.getElementById('ans-yes-btn');
+      const noBtn = document.getElementById('ans-no-btn');
+      yesBtn.className = "answer-card bg-[#e8f6ec] text-green-950";
+      noBtn.className = "answer-card bg-[#ffebee] text-red-950";
+      yesBtn.disabled = false;
+      noBtn.disabled = false;
+    }
+
+    function startGame() {
+      let roundQuestions = [
+        { ...getRandomItem(questionPools.kelle), correct: "yes" },
+        { ...getRandomItem(questionPools.muetze), correct: "yes" },
+        { ...getRandomItem(questionPools.uniform), correct: "yes" },
+        { ...getRandomItem(questionPools.handschellen), correct: "yes" },
+        { ...getRandomItem(questionPools.funkgeraet), correct: "yes" },
+        { ...getRandomItem(questionPools.taschenlampe), correct: "yes" },
+        { ...getRandomItem(questionPools.pistole), correct: "yes" },
+        { ...getRandomItem(questionPools.pfeife), correct: "yes" }
+      ];
+
+      let shuffledFalse = shuffleArray([...falseQuestionPools]);
+      let selectedFalse = shuffledFalse.slice(0, 2).map(q => ({ ...q, correct: "no" }));
+
+      activeQuestions = shuffleArray([...roundQuestions, ...selectedFalse]);
+
+      currentIndex = 0;
+      document.getElementById('start-game-btn').style.display = 'none';
+      document.getElementById('game-complete-msg').style.display = 'none';
+      document.getElementById('game-active-box').style.display = 'block';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = activeQuestions[currentIndex];
+      document.getElementById('game-progress').textContent = `Frage ${currentIndex + 1} von ${activeQuestions.length}`;
+      document.getElementById('game-icon').textContent = q.icon;
+      document.getElementById('game-question').textContent = q.text;
+      document.getElementById('game-feedback').textContent = '';
+      
+      resetAnswerButtons();
+      speakText(q.text);
+    }
+
+    function repeatCurrentQuestion() {
+      speakText(activeQuestions[currentIndex].text);
+    }
+
+    function handleAnswer(userChoice) {
+      const q = activeQuestions[currentIndex];
+      const yesBtn = document.getElementById('ans-yes-btn');
+      const noBtn = document.getElementById('ans-no-btn');
+      const feedbackEl = document.getElementById('game-feedback');
+      const clickedBtn = (userChoice === 'yes') ? yesBtn : noBtn;
+
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+
+      const isCorrect = (userChoice === q.correct);
+
+      if (isCorrect) {
+        clickedBtn.classList.add('correct');
+        let feedbackText = (userChoice === 'no') 
+          ? "Richtig, das braucht die Polizei nicht." 
+          : "Stimmt genau! Das braucht die Polizei.";
+
+        feedbackEl.textContent = "✅ " + feedbackText;
+        feedbackEl.className = "font-bold text-center text-xl mt-6 text-green-900";
+
+        speakText(feedbackText, () => {
+          setTimeout(() => {
+            currentIndex++;
+            if (currentIndex < activeQuestions.length) {
+              loadQuestion();
+            } else {
+              document.getElementById('game-active-box').style.display = 'none';
+              document.getElementById('game-complete-msg').style.display = 'block';
+              const startBtn = document.getElementById('start-game-btn');
+              startBtn.style.display = 'inline-block';
+              startBtn.textContent = "🔄 Nochmal spielen";
+              speakText("Toll gemacht! Du kennst die Ausrüstung der Polizei perfekt!");
+            }
+          }, 400);
+        });
+
+      } else {
+        clickedBtn.classList.add('wrong');
+        let feedbackText = (q.correct === 'yes') 
+          ? "Doch, das braucht die Polizei! Probier es nochmal." 
+          : "Das braucht die Polizei nicht.";
+
+        feedbackEl.textContent = "❌ " + feedbackText;
+        feedbackEl.className = "font-bold text-center text-xl mt-6 text-red-900";
+
+        speakText(feedbackText, () => {
+          setTimeout(() => {
+            clickedBtn.classList.remove('wrong');
+            yesBtn.disabled = false;
+            noBtn.disabled = false;
+          }, 400);
+        });
+      }
+    }
+  </script>
+ </body>
+</html>
